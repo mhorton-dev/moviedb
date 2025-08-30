@@ -12,7 +12,10 @@ export async function getMovies() {
 
 /** @returns the movie created according to the provided details */
 export async function createMovie({ name, releaseDate, runningTime }) {
-  // TODO
+  const text =
+    "INSERT INTO movies(name, release_date, running_time) VALUES ($1, $2, $3) RETURNING *";
+  const values = [name, releaseDate, runningTime];
+  const res = await db.query(text, values);
 }
 
 // === Part 2 ===
@@ -22,15 +25,28 @@ export async function createMovie({ name, releaseDate, runningTime }) {
  * @returns undefined if movie with the given id does not exist
  */
 export async function getMovie(id) {
-  // TODO
+  const query = {
+    name: "fetch-movie",
+    text: "SELECT * FROM movies WHERE id = $1",
+    values: [],
+  };
+  const res = await db.query(query);
+  console.log(res.rows[0]);
 }
 
 /**
  * @returns the updated movie with the given id
+ *
  * @returns undefined if movie with the given id does not exist
  */
 export async function updateMovie({ id, name, releaseDate, runningTime }) {
-  // TODO
+  const query = {
+    name: "update-movie",
+    text: `UPDATE movies SET name = ${name},
+      release_date = ${releaseDate}, running_time = ${runningTime} WHERE id = $1 RETURNING *`,
+    values: [],
+  };
+  const res = await db.query(query);
 }
 
 /**
@@ -38,5 +54,11 @@ export async function updateMovie({ id, name, releaseDate, runningTime }) {
  * @returns undefined if movie with the given id does not exist
  */
 export async function deleteMovie(id) {
-  // TODO
+  const query = {
+    name: "delete-movie",
+    text: `DELETE FROM movies WHERE id = $1 RETURNING *`,
+    values: [],
+  };
+
+  const res = await db.query(query);
 }

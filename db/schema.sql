@@ -3,4 +3,10 @@
 -- production!
 DROP TABLE IF EXISTS movies;
 
--- TODO: create "movies" table
+CREATE TABLE
+    movies (
+        id SERIAL PRIMARY KEY,
+        name TEXT NOT NULL,
+        release_date DATE NOT NULL,
+        running_time INT NOT NULL
+    )
